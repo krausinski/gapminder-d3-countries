@@ -1,4 +1,6 @@
 import { scaleLinear, scaleSqrt, extent } from 'd3'
+import AxisBottom from './AxisBottom.jsx'
+import AxisLeft from './AxisLeft.jsx'
 
 function BubbleChart({ data, width, height }) {
   const margin = { top: 20, right: 30, bottom: 60, left: 80 }
@@ -29,6 +31,17 @@ function BubbleChart({ data, width, height }) {
           fill="#f9f9f9"
           stroke="#ddd"
           strokeWidth={1}
+        />
+
+        <AxisBottom
+          xScale={xScale}
+          innerHeight={innerHeight}
+          pixelsPerTick={80}
+        />
+        <AxisLeft
+          yScale={yScale}
+          innerWidth={innerWidth}
+          pixelsPerTick={50}
         />
       </g>
     </svg>
