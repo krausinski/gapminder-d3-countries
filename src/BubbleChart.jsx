@@ -1,4 +1,4 @@
-import { scaleLinear, scaleSqrt, extent } from 'd3'
+import { scaleLinear, scaleSqrt, extent, max, min } from 'd3'
 import AxisBottom from './AxisBottom.jsx'
 import AxisLeft from './AxisLeft.jsx'
 import Bubbles from './Bubbles.jsx'
@@ -10,14 +10,13 @@ function BubbleChart({ data, width, height }) {
   const innerHeight = height - margin.top - margin.bottom
 
   const xScale = scaleLinear()
-    .domain(extent(data, d => d.gdpPercap))
+    .domain([0, max(data, d => d.gdpPercap)])
     .range([0, innerWidth])
 
   const yScale = scaleLinear()
-    .domain(extent(data, d => d.lifeExp))
+    .domain([35, 85])
     .range([innerHeight, 0])
 
-  // scaleSqrt ensures bubble area (not radius) is proportional to population
   const rScale = scaleSqrt()
     .domain(extent(data, d => d.pop))
     .range([2, 30])
