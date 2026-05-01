@@ -33,11 +33,15 @@ function BubbleChart({ data, width, height }) {
           strokeWidth={1}
         />
 
-        <AxisBottom
-          xScale={xScale}
-          innerHeight={innerHeight}
-          pixelsPerTick={80}
-        />
+        <g transform={`translate(0, ${innerHeight})`}>
+          <AxisBottom
+            xScale={xScale}
+            innerHeight={innerHeight}
+            innerWidth={innerWidth}
+            pixelsPerTick={80}
+          />
+        </g>
+
         <AxisLeft
           yScale={yScale}
           innerWidth={innerWidth}
