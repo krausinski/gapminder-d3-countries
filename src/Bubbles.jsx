@@ -7,10 +7,10 @@ function Bubbles({ data, xScale, yScale, rScale }) {
           cx={xScale(d.gdpPercap)}
           cy={yScale(d.lifeExp)}
           r={rScale(d.pop)}
-          fill="dodgerblue"
-          fillOpacity={0.6}
-          stroke="dodgerblue"
-          strokeWidth={1}
+          fill={d.isCourseCountry ? "dodgerblue" : "#bbb"}
+          fillOpacity={d.isCourseCountry ? 0.8 : 0.4}
+          stroke={d.isCourseCountry ? "dodgerblue" : "none"}
+          strokeWidth={d.isCourseCountry ? 1 : 0}
         />
       ))}
     </g>

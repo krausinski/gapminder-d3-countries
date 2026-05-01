@@ -1,4 +1,5 @@
 import { scaleLinear, scaleSqrt, extent, max, min } from 'd3'
+import courseData from '../data/d3course.js'
 import AxisBottom from './AxisBottom.jsx'
 import AxisLeft from './AxisLeft.jsx'
 import Bubbles from './Bubbles.jsx'
@@ -10,7 +11,8 @@ function BubbleChart({ data, width, height }) {
   const innerHeight = height - margin.top - margin.bottom
 
   const xScale = scaleLinear()
-    .domain([0, max(data, d => d.gdpPercap)])
+    // .domain([0, max(data, d => d.gdpPercap)])
+    .domain([0, 50000])
     .range([0, innerWidth])
 
   const yScale = scaleLinear()
@@ -20,6 +22,14 @@ function BubbleChart({ data, width, height }) {
   const rScale = scaleSqrt()
     .domain(extent(data, d => d.pop))
     .range([2, 30])
+
+  const courseCountries = courseData.map(d => d.country);
+  const enrichedData = data.map(d => ({
+    ...d,
+    isCourseCountry : courseCountries.includes(d.country)
+  }));
+
+  console.log("Max GDP per Capita:", max(data, d => d.gdpPercap));
 
   return (
     <svg width={width} height={height}>
@@ -34,7 +44,7 @@ function BubbleChart({ data, width, height }) {
         />
 
         <Bubbles
-          data={data}
+          data={enrichedData}
           xScale={xScale}
           yScale={yScale}
           rScale={rScale}

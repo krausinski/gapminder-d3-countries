@@ -1,4 +1,4 @@
-const data = [
+const courseData = [
   { country: "United States", students: 68 },
   { country: "France", students: 21 },
   { country: "United Kingdom", students: 21 },
@@ -21,4 +21,4 @@ const data = [
   { country: "New Zealand", students: 3 },
 ];
 
-export default data;
+export default courseData;
