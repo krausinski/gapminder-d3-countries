@@ -1,6 +1,7 @@
 import { scaleLinear, scaleSqrt, extent } from 'd3'
 import AxisBottom from './AxisBottom.jsx'
 import AxisLeft from './AxisLeft.jsx'
+import Bubbles from './Bubbles.jsx'
 
 function BubbleChart({ data, width, height }) {
   const margin = { top: 20, right: 30, bottom: 60, left: 80 }
@@ -31,6 +32,13 @@ function BubbleChart({ data, width, height }) {
           fill="#f9f9f9"
           stroke="#ddd"
           strokeWidth={1}
+        />
+
+        <Bubbles
+          data={data}
+          xScale={xScale}
+          yScale={yScale}
+          rScale={rScale}
         />
 
         <g transform={`translate(0, ${innerHeight})`}>
