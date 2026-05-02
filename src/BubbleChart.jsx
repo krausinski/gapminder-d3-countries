@@ -1,4 +1,4 @@
-import { scaleLinear, scaleSqrt, extent, max, min } from 'd3'
+import { scaleLinear, scaleSqrt, extent, max, min, scaleOrdinal, schemeTableau10 } from 'd3'
 import courseData from '../data/d3course.js'
 import AxisBottom from './AxisBottom.jsx'
 import AxisLeft from './AxisLeft.jsx'
@@ -22,6 +22,10 @@ function BubbleChart({ data, width, height }) {
   const rScale = scaleSqrt()
     .domain(extent(data, d => d.pop))
     .range([2, 30])
+
+  const colorScale = scaleOrdinal()
+    .domain(data.map(d => d.continent))
+    .range(schemeTableau10)
 
   // check if gapminder country is also d3 course country
   const courseCountries = courseData.map(d => d.country);
@@ -51,6 +55,7 @@ function BubbleChart({ data, width, height }) {
           xScale={xScale}
           yScale={yScale}
           rScale={rScale}
+          colorScale={colorScale}
         />
 
         <g transform={`translate(0, ${innerHeight})`}>

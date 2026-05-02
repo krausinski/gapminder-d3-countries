@@ -8,7 +8,7 @@ function App() {
       <div className="chart-header">
         <div className="accent-bar" />
         <div className="title-block">
-          <h1>D3 Course Countries Span Nearly the Full GDP Range but Cluster at Higher Life Expectancy</h1>
+          <h1>Where are D3 Course Countries Located on the Famous Gapminder Bubble Chart?</h1>
           <h2>Gapminder Bubble Chart — Countries with the Most Participants in the D3 x React Course Highlighted</h2>
         </div>
       </div>

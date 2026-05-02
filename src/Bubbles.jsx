@@ -1,4 +1,4 @@
-function Bubbles({ data, xScale, yScale, rScale }) {
+function Bubbles({ data, xScale, yScale, rScale, colorScale }) {
   return (
     <g>
       {data.map(d => (
@@ -7,9 +7,9 @@ function Bubbles({ data, xScale, yScale, rScale }) {
           cx={xScale(d.gdpPercap)}
           cy={yScale(d.lifeExp)}
           r={rScale(d.pop)}
-          fill={d.isCourseCountry ? "dodgerblue" : "#bbb"}
-          fillOpacity={d.isCourseCountry ? 0.8 : 0.4}
-          stroke={d.isCourseCountry ? "dodgerblue" : "none"}
+          fill={d.isCourseCountry ? colorScale(d.continent) : "#bbb"}
+          fillOpacity={d.isCourseCountry ? 0.9 : 0.4}
+          stroke={d.isCourseCountry ? colorScale(d.continent) : "none"}
           strokeWidth={d.isCourseCountry ? 1 : 0}
         />
       ))}
