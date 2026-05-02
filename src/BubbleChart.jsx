@@ -5,7 +5,7 @@ import AxisLeft from './AxisLeft.jsx'
 import Bubbles from './Bubbles.jsx'
 
 function BubbleChart({ data, width, height }) {
-  const margin = { top: 20, right: 30, bottom: 60, left: 80 }
+  const margin = { top: 20, right: 30, bottom: 60, left: 54 }
 
   const innerWidth = width - margin.left - margin.right
   const innerHeight = height - margin.top - margin.bottom
@@ -23,13 +23,16 @@ function BubbleChart({ data, width, height }) {
     .domain(extent(data, d => d.pop))
     .range([2, 30])
 
+  // check if gapminder country is also d3 course country
   const courseCountries = courseData.map(d => d.country);
   const enrichedData = data.map(d => ({
     ...d,
     isCourseCountry : courseCountries.includes(d.country)
   }));
 
-  console.log("Max GDP per Capita:", max(data, d => d.gdpPercap));
+  // internal sidequest: get gdp ranking for course countries
+  const courseGdpRank = enrichedData.filter(d => d.isCourseCountry === true).sort((a,b) => b.gdpPercap - a.gdpPercap)
+  console.log(courseGdpRank.map(d => `${d.country} | GDP: ${d.gdpPercap}`));
 
   return (
     <svg width={width} height={height}>
