@@ -45,6 +45,10 @@ body {
   color: #666;
 }
 
+svg {
+  font-family: inherit;
+}
+
 /* Placeholder until the real SVG chart is rendered */
 .chart-placeholder {
   width: 100%;

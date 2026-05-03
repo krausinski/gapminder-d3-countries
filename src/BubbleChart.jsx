@@ -3,6 +3,7 @@ import courseData from '../data/d3course.js'
 import AxisBottom from './AxisBottom.jsx'
 import AxisLeft from './AxisLeft.jsx'
 import Bubbles from './Bubbles.jsx'
+import ColorLegend from './ColorLegend.jsx'
 
 function BubbleChart({ data, width, height }) {
   const margin = { top: 20, right: 30, bottom: 60, left: 54 }
@@ -27,6 +28,9 @@ function BubbleChart({ data, width, height }) {
     .domain(data.map(d => d.continent))
     .range(schemeTableau10)
 
+  // only continents that are actually highlighted in the chart
+  const legendContinents = ['Americas', 'Asia', 'Europe', 'Oceania']
+
   // check if gapminder country is also d3 course country
   const courseCountries = courseData.map(d => d.country);
   const enrichedData = data.map(d => ({
@@ -42,13 +46,13 @@ function BubbleChart({ data, width, height }) {
     <svg width={width} height={height}>
       <g transform={`translate(${margin.left}, ${margin.top})`}>
         {/* Chart area background */}
-        <rect
+        {/* <rect
           width={innerWidth}
           height={innerHeight}
           fill="#f9f9f9"
           stroke="#ddd"
           strokeWidth={1}
-        />
+        /> */}
 
         <Bubbles
           data={enrichedData}
@@ -56,6 +60,13 @@ function BubbleChart({ data, width, height }) {
           yScale={yScale}
           rScale={rScale}
           colorScale={colorScale}
+        />
+
+        <ColorLegend
+          colorScale={colorScale}
+          continents={legendContinents}
+          x={innerWidth - 122}
+          y={innerHeight - 116}
         />
 
         <g transform={`translate(0, ${innerHeight})`}>

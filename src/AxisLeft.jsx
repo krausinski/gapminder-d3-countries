@@ -17,7 +17,7 @@ function AxisLeft({ yScale, innerWidth, pixelsPerTick }) {
             x={-10}
             textAnchor="end"
             dominantBaseline="middle"
-            fontSize="0.70rem"
+            fontSize="0.65rem"
             fill="#666"
           >
             {value}
@@ -28,7 +28,7 @@ function AxisLeft({ yScale, innerWidth, pixelsPerTick }) {
       <text
         transform={`translate(-40, ${yScale.range()[1]}) rotate(-90)`}
         textAnchor="end"
-        fontSize="0.85rem"
+        fontSize="0.7rem"
         fill="#666"
       >
         Life Expectancy

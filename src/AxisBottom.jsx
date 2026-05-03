@@ -27,7 +27,7 @@ function AxisBottom({ xScale, innerHeight, innerWidth, pixelsPerTick }) {
           <text
             y={20}
             textAnchor="middle"
-            fontSize="0.70rem"
+            fontSize="0.65rem"
             fill="#666"
           >
             {formatNumber(value)}
@@ -39,7 +39,7 @@ function AxisBottom({ xScale, innerHeight, innerWidth, pixelsPerTick }) {
         x={xScale.range()[1]}
         y={45}
         textAnchor="end"
-        fontSize="0.85rem"
+        fontSize="0.7rem"
         fill="#666"
       >
         GDP per Capita
