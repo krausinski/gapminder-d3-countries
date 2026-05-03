@@ -13,6 +13,7 @@ body {
   max-width: 900px;
   margin: 0 auto;
   padding: 2rem;
+  /* border: #666 solid; */
 }
 
 .chart-header {

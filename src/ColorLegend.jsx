@@ -1,24 +1,37 @@
-const PADDING = 12
+const PADDING = 16
 const ROW_HEIGHT = 22
-const CIRCLE_R = 6
+const CIRCLE_R = 5
 const TEXT_OFFSET = 16
 
+
 function ColorLegend({ colorScale, continents, x, y }) {
-  const boxWidth = 110
-  const boxHeight = PADDING + continents.length * ROW_HEIGHT + PADDING - 4
+  const boxWidth = 100
+  const boxHeight = 120
 
   return (
     <g transform={`translate(${x}, ${y})`}>
       <rect
         width={boxWidth}
         height={boxHeight}
-        fill="rgba(255,255,255,0.85)"
-        stroke="#ddd"
+        fill="none"
+        stroke="#ccc"
         strokeWidth={1}
         rx={4}
       />
+
+      <text
+        x={boxWidth / 2}
+        y={PADDING}
+        dominantBaseline="middle"
+        textAnchor="middle"
+        fontSize="0.7rem"
+        fill="#666"
+        textDecoration="underline"
+      >
+        Continents
+      </text>
       {continents.map((continent, i) => (
-        <g key={continent} transform={`translate(${PADDING}, ${PADDING + i * ROW_HEIGHT})`}>
+        <g key={continent} transform={`translate(${PADDING}, ${PADDING + (i + 1) * ROW_HEIGHT})`}>
           <circle
             r={CIRCLE_R}
             cx={CIRCLE_R}
@@ -30,8 +43,8 @@ function ColorLegend({ colorScale, continents, x, y }) {
             x={TEXT_OFFSET}
             y={0}
             dominantBaseline="middle"
-            fontSize="0.72rem"
-            fill="#444"
+            fontSize="0.7rem"
+            fill="#666"
           >
             {continent}
           </text>

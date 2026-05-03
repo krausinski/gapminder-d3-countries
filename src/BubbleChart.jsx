@@ -65,8 +65,8 @@ function BubbleChart({ data, width, height }) {
         <ColorLegend
           colorScale={colorScale}
           continents={legendContinents}
-          x={innerWidth - 122}
-          y={innerHeight - 116}
+          x={innerWidth - 150}
+          y={innerHeight - 160}
         />
 
         <g transform={`translate(0, ${innerHeight})`}>
